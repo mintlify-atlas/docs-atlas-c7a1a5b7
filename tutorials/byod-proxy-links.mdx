@@ -1,0 +1,168 @@
+---
+title: "BYOD Proxy Links: FreeDNS, Vercel, and Cloudflare"
+sidebarTitle: "Proxy Links"
+description: "Set up custom proxy links for Titanium Network partner services using BYOD, FreeDNS subdomain pointing, or a one-click Vercel deployment."
+---
+
+**BYOD (Bring Your Own Domain)** is a Titanium Network feature that lets you point any domain or subdomain you control at a partner proxy service's IP address. Once pointed, visiting your domain automatically routes traffic through the selected service — no configuration on the service's end is required, and no security is compromised. This is the cleanest and most reliable way to maintain persistent proxy access through a domain you control.
+
+The sections below cover three distinct methods for creating proxy-accessible links: Cloudflare/BYOD (for users who own a domain), FreeDNS (for users who want a free subdomain), and Vercel (for deploying a proxy as a web app).
+
+---
+
+## Method 1 — Cloudflare BYOD
+
+This method requires you to own or control a domain whose DNS is managed through Cloudflare, Porkbun, or any other DNS provider that lets you create A records.
+
+<Steps>
+  <Step title="Log in to your DNS provider">
+    Sign in to the service that manages DNS for your domain — Cloudflare is most commonly used. Navigate to the DNS management panel for your domain.
+  </Step>
+  <Step title="Create an A record">
+    Add a new **A record** pointing the desired domain or subdomain to the main Titanium Network BYOD IP address:
+
+    ```text
+    149.56.128.250
+    ```
+
+    For example, to set up `proxy.yourdomain.com`, create:
+
+    | Type | Name  | Value           | TTL  |
+    |------|-------|-----------------|------|
+    | A    | proxy | 149.56.128.250  | Auto |
+
+    Alternatively, if you want to use a specific partner service directly, use that service's dedicated IP from the table in the next step.
+  </Step>
+  <Step title="Choose a service IP (optional)">
+    Instead of the main TN IP, you can point your record directly at a specific partner service. Use the table below to find the IP for the service you want:
+
+    | Service              | IP Address(es)                              |
+    |----------------------|---------------------------------------------|
+    | 1key                 | 151.80.60.23                                |
+    | Axiom                | 93.95.228.17 and 89.127.232.1               |
+    | Axis                 | 185.193.67.216                              |
+    | Boredom              | 158.69.222.114                              |
+    | Bromine              | 5.188.124.52 (or 129.153.136.235)           |
+    | CanLite              | 104.36.85.249                               |
+    | Cherri               | 5.188.124.65                                |
+    | DogeUB               | 15.204.230.53                               |
+    | Endis                | 144.217.77.9                                |
+    | Fern                 | 92.38.177.17                                |
+    | Frogie's Arcade      | 69.164.251.210                              |
+    | Galaxy               | 40.160.3.200                                |
+    | Glint                | 5.188.124.13                                |
+    | Holy Unblocker       | 149.56.128.250 (main TN IP)                 |
+    | Krypton              | 185.230.219.5                               |
+    | PeteZah              | 51.222.141.36                               |
+    | Platinum Network     | 51.91.158.192                               |
+    | Red's Exploit Corner | 152.53.37.155                               |
+    | Truffled             | 205.209.125.106                             |
+    | UniUB                | 69.10.52.218                                |
+    | Velara               | 152.53.83.13                                |
+
+    <Note>
+      Services marked with `-` in the source do not currently provide a dedicated BYOD IP — use the main TN IP (`149.56.128.250`) and select the service interactively after visiting your domain. Services marked `/` or with status notes (e.g., "invites paused", "banned") are unavailable.
+    </Note>
+  </Step>
+  <Step title="Set SSL/TLS to Full">
+    If your DNS provider is Cloudflare and you have the orange-cloud proxy enabled, go to **SSL/TLS → Overview** and set the encryption mode to **Full**.
+
+    <Warning>
+      Do **not** use **Flexible** SSL. Flexible SSL causes redirect loops with BYOD services because the service endpoint expects a fully encrypted connection. Only **Full** (not Full Strict) is required.
+    </Warning>
+  </Step>
+  <Step title="Wait for propagation and visit your domain">
+    DNS changes typically propagate within a few minutes, though it can take up to 48 hours in rare cases. Once live, visit your domain — you will be presented with a service selection page where you can bind it to a specific Titanium Network partner.
+  </Step>
+</Steps>
+
+---
+
+## Method 2 — FreeDNS (Free Subdomain)
+
+FreeDNS lets you create a free subdomain on one of thousands of shared domains without owning your own. This is the fastest path to a BYOD-style link but comes with stability caveats.
+
+<Warning>
+  FreeDNS will likely ban or expire accounts after a few days of activity. Treat links created this way as temporary. Do not rely on them for long-term access.
+</Warning>
+
+<Steps>
+  <Step title="Sign up for a FreeDNS account">
+    Go to [https://freedns.afraid.org/signup/?plan=starter](https://freedns.afraid.org/signup/?plan=starter) and fill in the registration form.
+
+    <Tip>
+      You do not need to use your real name. A temporary email address (e.g., from Temp Mail or Guerrilla Mail) works fine for account verification.
+    </Tip>
+  </Step>
+  <Step title="Verify your email">
+    Check your inbox for the activation email and click the verification link to activate your account.
+  </Step>
+  <Step title="Navigate to the subdomain manager">
+    Go to [https://freedns.afraid.org/subdomain/?ls=1](https://freedns.afraid.org/subdomain/?ls=1) and click **Add a subdomain**.
+  </Step>
+  <Step title="Configure the subdomain record">
+    Fill in the form as follows:
+
+    - **Type** → `A`
+    - **Subdomain** → any name you choose (e.g., `myproxy`)
+    - **Domain** → select any domain from the shared dropdown list
+    - **Destination** → paste the IP address for the service you want (see the IP table in Method 1)
+  </Step>
+  <Step title="Complete the CAPTCHA and save">
+    Solve the CAPTCHA and click **Save!** Your subdomain will be created. Wait a few minutes for propagation before visiting it.
+  </Step>
+  <Step title="Create additional subdomains (optional)">
+    You can repeat the process to create multiple subdomains pointing to different services or the same service as backups.
+  </Step>
+</Steps>
+
+---
+
+## Method 3 — Vercel Deployment
+
+Vercel lets you deploy a proxy directly from a GitHub repository with a single click, giving you a `*.vercel.app` URL without needing a domain or DNS access.
+
+<Steps>
+  <Step title="Find an unblocker repository">
+    Choose a Titanium Network–compatible proxy repository from GitHub (e.g., Holy Unblocker, Interstellar, or another service that supports Vercel deployment).
+  </Step>
+  <Step title="Build the deploy URL">
+    Construct a Vercel one-click deploy link using the following pattern, replacing `REPOSITORYURL` with the full GitHub repository URL of your chosen unblocker:
+
+    ```text
+    https://vercel.com/new/clone?repositoryurl=REPOSITORYURL
+    ```
+
+    For example:
+
+    ```text
+    https://vercel.com/new/clone?repositoryurl=https://github.com/titaniumnetwork-dev/holy-unblocker
+    ```
+  </Step>
+  <Step title="Log in to Vercel">
+    Open your deploy URL in a browser. You will be prompted to log in. Use **GitHub** for the fastest path — Vercel will use your GitHub account to fork and deploy the repository.
+
+    <Note>
+      If GitHub login is unavailable (e.g., blocked on the network), log in with your email instead. After email verification, revisit your constructed deploy URL to continue.
+    </Note>
+  </Step>
+  <Step title="Name the repository">
+    In the **Create Git Repository** section, enter a name for the forked repository that will be created in your GitHub account. This can be anything.
+  </Step>
+  <Step title="Deploy">
+    Click **Create**. Vercel will prompt GitHub to confirm the repository creation, then automatically build and deploy the project.
+  </Step>
+  <Step title="Access your deployment">
+    After deployment completes (usually under a minute), your proxy is live at:
+
+    ```text
+    https://REPOSITORYNAME.vercel.app
+    ```
+
+    Replace `REPOSITORYNAME` with the name you entered in Step 4.
+  </Step>
+</Steps>
+
+<Tip>
+  Vercel deployments on the free tier are publicly accessible and do not require a custom domain. If Vercel's `*.vercel.app` domain is blocked on your network, combine this method with a custom domain pointed at Vercel via a CNAME record.
+</Tip>

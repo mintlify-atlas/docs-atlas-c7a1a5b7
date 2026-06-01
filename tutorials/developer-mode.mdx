@@ -1,0 +1,242 @@
+---
+title: "Enabling and Disabling ChromeOS Developer Mode"
+sidebarTitle: "Developer Mode"
+description: "Step-by-step instructions for toggling ChromeOS developer mode, including two disable methods and a full reference of internal chrome:// URLs."
+---
+
+ChromeOS developer mode removes the verified boot requirement, disables OS-level signing checks, and gives you access to a full Linux shell via the `crosh` terminal. It is the most powerful single capability change you can make to a Chromebook — but it comes with significant costs and risks that you should understand before proceeding.
+
+<Warning>
+  **Enabling or disabling developer mode wipes all local data on the device.** This includes downloaded files, locally stored credentials, and any data not synced to Google Drive or another cloud service. There is no way to recover this data after the transition. Additionally, your school or institution may have blocked developer mode entirely through enterprise enrollment policy — if so, the enable sequence will either fail silently or trigger an automatic re-enrollment and wipe.
+</Warning>
+
+---
+
+## Enabling Developer Mode
+
+<Steps>
+  <Step title="Enter Recovery Mode">
+    With the Chromebook powered on or off, press and hold **Power + Refresh + Escape** simultaneously. The device will reboot and display the screen:
+
+    ```
+    ChromeOS is missing or damaged.
+    ```
+
+    This is the Recovery Mode screen — you have not broken anything yet.
+  </Step>
+  <Step title="Invoke the developer mode transition">
+    While on the Recovery screen, press **Ctrl + D**. The screen will change to:
+
+    ```
+    Turn OS verification OFF
+    ```
+
+    This prompt is asking you to confirm that you want to disable verified boot.
+  </Step>
+  <Step title="Confirm the transition">
+    Press **Enter** as instructed on screen. The device will warn you that OS verification is being disabled and that your data will be wiped.
+  </Step>
+  <Step title="Wait for the initial setup">
+    The screen will display:
+
+    ```
+    OS verification is OFF
+    ```
+
+    Press **Ctrl + D** again (or wait for the timeout) and the device will begin the developer mode transition. This process takes several minutes — the device will reboot at least once and may show a progress bar.
+  </Step>
+  <Step title="Complete the OOBE">
+    After the transition, ChromeOS will boot into the standard out-of-box experience (OOBE) as if the device were new. Sign in normally. Every subsequent boot will show a developer mode splash screen; press **Ctrl + D** or wait 30 seconds to continue booting.
+  </Step>
+</Steps>
+
+---
+
+## Disabling Developer Mode
+
+There are two ways to leave developer mode, depending on which boot screen your device shows.
+
+### Method 1 — "You are in developer mode" screen
+
+This screen appears on some ChromeOS versions and presents a menu directly on the splash screen.
+
+<Steps>
+  <Step title="Restart the Chromebook">
+    Reboot the device. You will see the **"You are in developer mode"** splash screen with a menu of options.
+  </Step>
+  <Step title="Select Return to secure mode">
+    Use the **arrow keys** to highlight **Return to secure mode**.
+  </Step>
+  <Step title="Confirm">
+    Press **Enter**. The device will wipe local data and transition back to verified boot mode.
+  </Step>
+</Steps>
+
+### Method 2 — "OS Verification is OFF" screen
+
+This screen appears on newer ChromeOS builds. The return path uses the space bar instead of an on-screen menu.
+
+<Steps>
+  <Step title="Restart the Chromebook">
+    Reboot the device. You will see the **"OS Verification is OFF"** splash screen with on-screen key instructions.
+  </Step>
+  <Step title="Press the Space key">
+    Press **Space** as instructed on screen. A confirmation prompt will appear warning you that all data will be wiped.
+  </Step>
+  <Step title="Press Enter to confirm">
+    Press **Enter** to confirm. The device will transition back to verified boot, wiping local data in the process.
+  </Step>
+</Steps>
+
+<Note>
+  Credits: [github.com/3kh0/ext-remover](https://github.com/3kh0/ext-remover)
+</Note>
+
+---
+
+## Chrome Internal URLs Reference
+
+ChromeOS ships with a large set of internal `chrome://` pages for diagnostics, settings, and debugging. These are accessible in both standard and developer mode. The accordion below contains the full list as documented in this collection.
+
+<Accordion title="Standard chrome:// URLs">
+
+  These pages are accessible without any special flags or developer mode.
+
+  | URL | Description |
+  |-----|-------------|
+  | `chrome://accessibility` | Accessibility tree viewer |
+  | `chrome://attribution-internals` | Attribution reporting internals |
+  | `chrome://audio` | Audio device diagnostics |
+  | `chrome://autofill-internals` | Autofill event log |
+  | `chrome://blob-internals` | Blob URL registry |
+  | `chrome://bluetooth-internals` | Bluetooth adapter and device info |
+  | `chrome://bookmarks` | Bookmarks manager |
+  | `chrome://camera-app` | ChromeOS camera application |
+  | `chrome://certificate-manager` | Certificate management |
+  | `chrome://chrome-urls` | Full list of all chrome:// URLs |
+  | `chrome://components` | Installed Chrome components and versions |
+  | `chrome://connectivity-diagnostics` | Network connectivity checker |
+  | `chrome://crashes` | Crash report log |
+  | `chrome://cryptohome` | User vault and cryptohome status |
+  | `chrome://device-log` | System device event log |
+  | `chrome://diagnostics` | Hardware diagnostics app |
+  | `chrome://dino` | The offline dinosaur game |
+  | `chrome://downloads` | Downloads manager |
+  | `chrome://extensions` | Installed extensions manager |
+  | `chrome://extensions-internals` | Deep extension state dump |
+  | `chrome://flags` | Experimental feature flags |
+  | `chrome://gpu` | GPU process information and feature status |
+  | `chrome://healthd-internals` | Hardware health daemon data |
+  | `chrome://histograms` | UMA histogram data |
+  | `chrome://history` | Browsing history |
+  | `chrome://indexeddb-internals` | IndexedDB storage inspector |
+  | `chrome://inspect` | DevTools target inspector |
+  | `chrome://internals` | Internal state overview |
+  | `chrome://linux-proxy-config` | Linux VM proxy configuration |
+  | `chrome://management` | Enterprise management disclosure page |
+  | `chrome://media-internals` | Media pipeline internals |
+  | `chrome://metrics-internals` | Metrics collection internals |
+  | `chrome://net-export` | Network log exporter |
+  | `chrome://net-internals` | Network stack internals |
+  | `chrome://network` | ChromeOS network state |
+  | `chrome://newtab` | New tab page |
+  | `chrome://os-settings` | ChromeOS system settings |
+  | `chrome://password-manager` | Saved passwords |
+  | `chrome://policy` | Applied enterprise policies |
+  | `chrome://power` | Battery and power usage data |
+  | `chrome://print` | Print dialog |
+  | `chrome://process-internals` | Browser process tree |
+  | `chrome://quota-internals` | Storage quota internals |
+  | `chrome://sandbox` | Sandbox status report |
+  | `chrome://scanning` | Document scanner app |
+  | `chrome://settings` | Browser settings |
+  | `chrome://signin-internals` | Sign-in token and flow info |
+  | `chrome://site-engagement` | Per-site engagement scores |
+  | `chrome://support-tool` | ChromeOS support log exporter |
+  | `chrome://sync-internals` | Chrome Sync state and logs |
+  | `chrome://sys-internals` | System resource monitor |
+  | `chrome://system` | Full system info dump |
+  | `chrome://terms` | Chrome Terms of Service |
+  | `chrome://tracing` | Performance tracing tool |
+  | `chrome://usb-internals` | USB device inspector |
+  | `chrome://version` | Chrome and OS version info |
+  | `chrome://vm` | Linux VM management |
+  | `chrome://web-app-internals` | Installed PWA internals |
+  | `chrome://webrtc-internals` | WebRTC session diagnostics |
+
+</Accordion>
+
+<Accordion title="Internal Debugging Pages">
+
+  These pages expose deeper internal state. They are available when internal debugging pages are enabled on the device.
+
+  | URL | Description |
+  |-----|-------------|
+  | `chrome://actor-internals` | Actor system internals |
+  | `chrome://commerce-internals` | Shopping features internals |
+  | `chrome://discards` | Tab discard and freeze state |
+  | `chrome://download-internals` | Download manager internals |
+  | `chrome://family-link-user-internals` | Family Link supervision data |
+  | `chrome://history-clusters-internals` | Journeys/history clusters debug |
+  | `chrome://interstitials` | Security interstitial test pages |
+  | `chrome://local-state` | Local state JSON viewer |
+  | `chrome://memory-internals` | Memory pressure and usage |
+  | `chrome://network-errors` | Network error page catalogue |
+  | `chrome://omnibox` | Omnibox autocomplete debug |
+  | `chrome://optimization-guide-internals` | On-device ML optimization data |
+  | `chrome://safe-browsing` | Safe Browsing state and logs |
+  | `chrome://traces` | Stored performance traces |
+  | `chrome://tracing` | Live performance trace recorder |
+  | `chrome://ukm` | User Key Metrics data |
+  | `chrome://user-actions` | Real-time user action log |
+  | `chrome://webrtc-logs` | Saved WebRTC diagnostic logs |
+  | `chrome://webui-gallery` | WebUI component gallery |
+
+</Accordion>
+
+<Accordion title="Command URLs for Debug (Crash / Hang)">
+
+  These URLs intentionally crash or hang the browser renderer or GPU process. They are useful for testing crash reporting pipelines. **Do not visit these casually** — they will kill the current browser process or tab.
+
+  ```text
+  chrome://badcastcrash
+  chrome://inducebrowsercrashforrealz
+  chrome://inducebrowserdcheckforrealz
+  chrome://crash
+  chrome://crash/rust
+  chrome://crashdump
+  chrome://kill
+  chrome://hang
+  chrome://shorthang
+  chrome://gpuclean
+  chrome://gpucrash
+  chrome://gpuhang
+  chrome://memory-exhaust
+  chrome://memory-pressure-critical
+  chrome://memory-pressure-moderate
+  chrome://quit
+  chrome://restart
+  ```
+
+</Accordion>
+
+<Accordion title="chrome-untrusted:// URLs">
+
+  These pages run in an untrusted renderer context, used for sandboxed system applications. Some are useful for interacting with ChromeOS system apps directly.
+
+  ```text
+  chrome-untrusted://camera-app
+  chrome-untrusted://crosh
+  chrome-untrusted://file-manager
+  chrome-untrusted://help-app
+  chrome-untrusted://lens
+  chrome-untrusted://media-app
+  chrome-untrusted://print
+  chrome-untrusted://terminal
+  ```
+
+</Accordion>
+
+<Tip>
+  The `chrome://policy` page is one of the most useful URLs for understanding what your managed device allows and prohibits. It lists every enterprise policy applied to the device and its current value, giving you a clear picture of which restrictions are enforced at the admin level.
+</Tip>

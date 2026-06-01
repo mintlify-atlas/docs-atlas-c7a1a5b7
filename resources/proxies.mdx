@@ -1,0 +1,100 @@
+---
+title: "Web Proxies for Managed Chromebooks (2024)"
+sidebarTitle: "Proxies"
+description: "A guide to web proxy technologies — Hypertabs, Page Sandbox, Rammerhead, and Scramjet — for bypassing content filters on managed Chromebooks."
+---
+
+A web proxy routes your browser traffic through an intermediate server, allowing you to access sites that a network-level content filter would otherwise block. On a managed Chromebook, the school's DNS or firewall typically enforces these restrictions. The proxies listed here run entirely in the browser — no extensions, no installs — and most operate over HTTPS to avoid deep-packet inspection. Because individual proxy URLs are frequently discovered and blocked, multiple mirror links are listed for each technology.
+
+<Note>
+  This list is **unmaintained**. Individual links may go offline at any time. If every URL here is blocked, join the Discord servers linked per proxy, or search for updated links on YouTube with queries like "School Chromebook proxy 2025".
+</Note>
+
+## Proxy Technologies
+
+<CardGroup cols={2}>
+  <Card title="Hypertabs" icon="browsers">
+    A lightweight browser-in-a-tab proxy. Navigate to one of the mirror URLs, enter a destination URL, and the page renders inside the tab. Simple and fast.
+
+    **Links:**
+    - https://quack-start.surge.sh/
+    - https://spotty-hope.surge.sh/
+    - https://wary-fan.surge.sh/
+    - https://bashful-stretch.surge.sh/
+    - https://decorous-mouth.surge.sh/
+    - https://wiggly-owl.surge.sh/
+    - https://bumpy-picture.surge.sh/
+    - https://third-army.surge.sh/
+    - https://best-dock.surge.sh/
+  </Card>
+
+  <Card title="Page Sandbox" icon="box">
+    A Cloudflare Workers-based proxy. Each instance runs on Cloudflare's edge network, providing low-latency access. Workers URLs are harder to enumerate and block than static hostnames.
+
+    **Links:**
+    - https://io.sqeven.workers.dev/
+    - https://j.xj2.workers.dev/
+    - https://loli.xianyu1.workers.dev/
+    - https://little-credit-fc7d.sfzanghao.workers.dev/
+  </Card>
+
+  <Card title="Rammerhead" icon="server">
+    A more advanced session-based proxy that can open tabs as `about:blank` for cloaking. Many instances disguise themselves as legitimate-looking educational domains, making them harder to blocklist by URL pattern.
+
+    **Supports tab cloaking** — the proxy session opens in an `about:blank` tab, hiding the URL from a casual glance or basic URL-based monitoring.
+
+    **Select links:**
+    - https://britannica.cf/ / https://r.britannica.cf/
+    - https://codewars.cf/ / https://r.codewars.cf/
+    - https://monkeytype.cf/ / https://r.monkeytype.cf/
+    - https://freecodecamp.gq/ / https://r.freecodecamp.gq/
+    - https://chrome.lhost.dev/
+    - https://tabs.lhost.dev/
+    - https://learning.teamgaming.pw/
+    - https://classroom.frostcatcher.com/
+    - https://khanacademy.3992.in/
+
+    For the full list of 100+ Rammerhead mirrors, see the [Discord server](https://discord.com/invite/VNT4E7gN5Y).
+  </Card>
+
+  <Card title="Scramjet" icon="bolt">
+    An open-source browser-in-a-tab proxy developed by MercuryWorkshop. Scramjet is actively maintained and designed to handle complex modern web applications that simpler proxies fail to render correctly. It uses a service worker to intercept and rewrite requests.
+
+    **Links:**
+    - https://scramjet.mercurywork.shop/
+    - [GitHub Repository](https://github.com/MercuryWorkshop/scramjet)
+  </Card>
+</CardGroup>
+
+## How to Use a Proxy
+
+1. Navigate to any working proxy URL from the lists above.
+2. In the proxy's address bar (not Chrome's address bar), type the URL of the site you want to reach.
+3. Press Enter. The proxy fetches and renders the page through its own server.
+4. For Rammerhead specifically, append `/r/` to the base domain to open a new session tab.
+
+<Tip>
+  Rammerhead instances support tab cloaking. After opening a session, you can open it as an `about:blank` tab, which hides the proxy URL from the Chrome address bar entirely.
+</Tip>
+
+## Troubleshooting
+
+<Accordion title="All the proxy URLs are blocked on my school network">
+  New links are posted regularly in the Discord servers associated with each proxy project. Join using a personal device if Discord is blocked on your Chromebook. The Rammerhead Discord is at `discord.com/invite/VNT4E7gN5Y`.
+</Accordion>
+
+<Accordion title="Discord itself is blocked">
+  Access Discord from a personal phone or home computer. Alternatively, search YouTube for "school Chromebook proxy 2025" — community members regularly post working links in video descriptions and comments.
+</Accordion>
+
+<Accordion title="The word 'proxy' is filtered in search">
+  Try searching in another language. The Russian word for proxy ("прокси") has historically bypassed keyword filters. Searching from a personal device avoids school network DNS filtering entirely.
+</Accordion>
+
+<Accordion title="I don't have a GitHub account to access link lists">
+  Create an account on a personal device or phone. GitHub account creation only requires an email address.
+</Accordion>
+
+<Warning>
+  Use proxies responsibly and in accordance with your school's acceptable use policy. Proxy links go dead frequently — always have a backup from the community Discord servers.
+</Warning>

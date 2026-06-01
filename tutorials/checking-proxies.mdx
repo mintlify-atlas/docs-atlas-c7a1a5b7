@@ -1,0 +1,62 @@
+---
+title: "Checking Whether a Proxy or Unblocker Is Working"
+sidebarTitle: "Checking Proxies"
+description: "How to efficiently test large lists of proxy and unblocker URLs at once using multi-URL opener tools, without manual copy-paste testing."
+---
+
+When you have a list of proxy or unblocker URLs — whether collected from a community source, generated through BYOD, or aggregated from multiple services — testing each one individually is slow and tedious. Rather than opening every link by hand and waiting to see what loads, you can use a **multi-URL opener** tool to launch all of them simultaneously in separate tabs. This lets you visually scan which ones respond, which time out, and which are actively blocked, in a single pass.
+
+## Recommended Multi-URL Opener Tools
+
+The following web tools accept a list of URLs (one per line) and open all of them at once in new tabs. Pop-up blockers must be disabled for the tool's domain, or the browser will suppress the new tabs.
+
+<CardGroup cols={3}>
+  <Card title="Open All URLs" icon="arrow-up-right-from-square" href="https://www.openallurls.com/">
+    Paste your URL list and click open. Clean interface, no sign-up required.
+  </Card>
+  <Card title="Open Multiple URL" icon="arrow-up-right-from-square" href="https://www.openmultipleurl.com/">
+    Similar batch-open tool with a straightforward text input area.
+  </Card>
+  <Card title="WebsitePlanet Multi-URL" icon="arrow-up-right-from-square" href="https://www.websiteplanet.com/webtools/multiple-url/">
+    Part of the WebsitePlanet suite; slightly more options for controlling how URLs open.
+  </Card>
+</CardGroup>
+
+## How to Test a Proxy List
+
+<Steps>
+  <Step title="Collect your URLs">
+    Gather the proxy and unblocker URLs you want to test into a plain text list, one URL per line. For example:
+
+    ```text
+    https://proxy.example1.com
+    https://myproxy.vercel.app
+    https://subdomain.freedns-domain.org
+    ```
+  </Step>
+  <Step title="Allow pop-ups for the opener tool">
+    Before running the batch open, make sure your browser is not blocking pop-ups from the tool's domain. In Chrome, click the pop-up blocked icon in the address bar (if it appears) and select **Always allow pop-ups from [site]**, then retry.
+  </Step>
+  <Step title="Paste the list and open all">
+    Go to one of the multi-URL opener tools above. Paste your entire list into the input field and trigger the open action. All URLs will launch in separate tabs simultaneously.
+  </Step>
+  <Step title="Scan the results">
+    Switch through the opened tabs. Look for:
+
+    - **Loads correctly** — the proxy or unblocker is live and functional.
+    - **ERR_CONNECTION_REFUSED / ERR_NAME_NOT_RESOLVED** — the service is down or the domain no longer points anywhere.
+    - **Block page** — your network is filtering the destination; the proxy itself may still be live from other networks.
+    - **Redirect loop or SSL error** — often a misconfigured BYOD SSL setting (ensure Full, not Flexible).
+  </Step>
+  <Step title="Keep a working list">
+    Note which URLs successfully loaded. Discard or flag the non-functional ones, and periodically re-test your list since proxy availability changes frequently.
+  </Step>
+</Steps>
+
+<Tip>
+  If you are testing BYOD-created links and many of them show SSL errors, revisit your DNS provider and confirm the SSL/TLS setting is **Full** (not Flexible). See the [BYOD proxy guide](/tutorials/byod-proxy-links) for details.
+</Tip>
+
+<Note>
+  Some proxies may be live but slow to respond on first load due to cold starts (especially Vercel deployments on the free tier). If a tab appears blank for more than 10 seconds, give it a manual reload before writing it off.
+</Note>

@@ -1,0 +1,135 @@
+{
+  "projectType": "general",
+  "projectName": "Chromebook Utilities",
+  "projectDescription": "A community-maintained collection of exploits, bypasses, cheats, proxies, and tools for managed and enrolled Chromebooks.",
+  "theme": "aspen",
+  "primaryColor": "#3B82F6",
+  "lightColor": "#93C5FD",
+  "darkColor": "#1D4ED8",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "disclaimer"]
+          },
+          {
+            "group": "Tutorials",
+            "pages": [
+              "tutorials/making-bookmarklets",
+              "tutorials/byod-proxy-links",
+              "tutorials/checking-proxies",
+              "tutorials/developer-mode"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Exploits",
+        "groups": [
+          {
+            "group": "Extension Exploits",
+            "pages": [
+              "exploits/extensions/ltbeef",
+              "exploits/extensions/ltmeat",
+              "exploits/extensions/disabling-extensions",
+              "exploits/extensions/freezing-crashing-extensions"
+            ]
+          },
+          {
+            "group": "Monitoring Bypasses",
+            "pages": [
+              "exploits/monitoring/goguardian",
+              "exploits/monitoring/securly",
+              "exploits/monitoring/hapara",
+              "exploits/monitoring/iboss-blocksi"
+            ]
+          },
+          {
+            "group": "System & Enrollment",
+            "pages": [
+              "exploits/system/unenrollment",
+              "exploits/system/skiovox",
+              "exploits/system/caub",
+              "exploits/system/downgrading"
+            ]
+          },
+          {
+            "group": "Network & Access",
+            "pages": [
+              "exploits/network/dns-bypass",
+              "exploits/network/wifi-password",
+              "exploits/network/incognito",
+              "exploits/network/unblock-sites"
+            ]
+          },
+          {
+            "group": "WebView Exploits",
+            "pages": [
+              "exploits/webview/overview"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Tools & Resources",
+        "groups": [
+          {
+            "group": "Proxies & Mixes",
+            "pages": [
+              "resources/proxies",
+              "resources/mixes"
+            ]
+          },
+          {
+            "group": "Games & Apps",
+            "pages": [
+              "resources/games",
+              "resources/cheats",
+              "resources/online-os"
+            ]
+          },
+          {
+            "group": "Alternatives",
+            "pages": [
+              "resources/alternatives"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "200+ exploits for managed/enrolled ChromeOS devices",
+    "Monitoring extension bypasses (GoGuardian, Securly, Hapara, iBoss)",
+    "Unenrollment methods using Sh1mmer, BadRecovery, and other tools",
+    "LTBEEF/LTMEAT extension disabling via Chrome Management API",
+    "Skiovox kiosk app breakout exploits (v118–v144+)",
+    "CAUB — Chrome Auto Update Blocker via ONC files",
+    "WebView exploits for locked-down apps and assessments",
+    "DNS and network filter bypasses",
+    "Proxy and 'mix' site directories (Holy Unblocker, Interstellar, etc.)",
+    "Educational platform cheats (Blooket, Kahoot, Gimkit, Quizlet, Edpuzzle)",
+    "Alternative link collections for blocked services",
+    "Browser-in-browser OS environments (AnuraOS, TerraOS, etc.)"
+  ],
+  "publicApiSurface": [
+    "LTBEEF bookmarklet (chrome.management API exploit)",
+    "LTMEAT exploit variants (Easy, Flood, Print/Anesthesia)",
+    "Skiovox kiosk breakout (v118, v119-v120, v121, v124, v125-v126, v138-v144+)",
+    "CAUB ONC file generator (chrome://network#state)",
+    "GoGuardian Hard Disable (XSS cookie overflow)",
+    "GoGuardian bypass methods (Tab Bypass, Lock Bypass, Crasher, etc.)",
+    "Securly bypass methods (Killcurly, Insecurly, Link Bypass, SECRASH)",
+    "Hapara Focus/Lock bypass methods",
+    "Unenrollment methods (Sh1mmer, BR1CK, BadRecovery, HWID, Dunroll, etc.)",
+    "DNS bypass (CauDNS, Network Filter Bypass)",
+    "Incognito exploits (v81, v105, v123-v127, v128, v131)",
+    "Downgrade methods (Anastrophe, Internet Unrecovery, Sh1mmer)",
+    "WebView exploits (TestNav, Kahoot, College Board, Edulastic, etc.)",
+    "Extension corruption tools (Corkey, Crimson, Cookie Dough)",
+    "Bookmarklet runner methods (AdGuard, Sh0vel, Point-Blank)"
+  ]
+}

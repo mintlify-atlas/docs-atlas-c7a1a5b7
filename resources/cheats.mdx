@@ -1,0 +1,126 @@
+---
+title: "Educational Platform Cheats & Automation Tools"
+sidebarTitle: "Cheats"
+description: "Cheat scripts, bookmarklets, and automation tools for Blooket, Kahoot, Gimkit, Edpuzzle, Quizlet, Quizizz, and other educational platforms."
+---
+
+This section covers community-built cheat tools for common educational platforms used in schools. Most tools take the form of JavaScript bookmarklets or browser console scripts. Multi-platform aggregators like School Cheats and Cheat Network cover several platforms under one interface.
+
+<Warning>
+  **Bookmarklet cheats require JavaScript execution from the bookmark bar.** On managed Chromebooks running ChromeOS 117+, executing `javascript:` URI bookmarks has been patched by Google. These tools will **not work** on current managed Chromebook builds unless you first downgrade to an older ChromeOS version that permits JavaScript bookmarklets. Alternative execution methods include the [uBlock Origin exploit](/resources/online-os#run-code-methods) or the [Snap and Run method](/resources/online-os#snap-and-run).
+</Warning>
+
+## Platform Cheats
+
+<Accordion title="Blooket">
+  The Blooket cheat ecosystem has a well-documented history. The original GUI project (`Blooket-gui` by `minesraft2`) was taken down via a DMCA notice from Blooket. `05konz` then backed it up and continued development, publishing updates on GitLab. Since `05konz`'s GitHub was also removed, the canonical source moved to GitLab.
+
+  **Cheat repositories:**
+  - **Blooket-Cheats (current):** https://github.com/Blooket-Council/Blooket-Cheats
+  - **Blooket-Cheats (old GitLab):** https://gitlab.com/blooket/blooket-cheats
+  - **Blooket Cheats Plus:** https://github.com/randomstuff69/blooketcheatsplus
+  - **Backup (unmaintained):** https://github.com/Shploop/Blooket-Cheats
+
+  **Web bot interface:**
+  - https://blooket-bot.vercel.app/
+
+  **How to use the GUI bookmarklets:**
+  1. Navigate to the Blooket Cheats GitHub/GitLab page.
+  2. Find the purple box bookmarklets for the GUI.
+  3. Drag each purple bookmarklet box to your browser's bookmark bar.
+  4. While in a Blooket game, click the bookmarklet from your bookmark bar to activate the GUI.
+  5. Use the orange boxes within the GUI to trigger individual game mode cheats.
+
+  <Warning>
+    This will **not work** on managed Chromebooks on ChromeOS 117+ without a downgrade. JavaScript bookmarklets from the bookmark bar are blocked by policy on current managed builds.
+  </Warning>
+</Accordion>
+
+<Accordion title="Kahoot">
+  **Cheat tools:**
+  - https://kahoot.club
+
+  Kahoot.club provides a bot flooder and answer tools. Enter the game PIN and configure the bot options. School Cheats and Cheat Network (listed below) also cover Kahoot.
+</Accordion>
+
+<Accordion title="Gimkit">
+  **Gimmick** is a self-hosted cheat client for Gimkit, recommended for use on Chromebook since it doesn't require Violentmonkey or DevTools access.
+
+  - **Gimmick (self-hosted):** https://github.com/VillainsRule/Gimmick
+  - **Gimmick join page:** https://gim.villainsrule.xyz/join
+  - **GimkitCheat (DevTools/Violentmonkey required):** https://github.com/TheLazySquid/GimkitCheat
+
+  Use Gimmick for self-hosting on Chromebook. Use `GimkitCheat` only if you have Violentmonkey installed, DevTools access, or JavaScript bookmarklets enabled.
+</Accordion>
+
+<Accordion title="Edpuzzle">
+  The Edpuzzle answers script by `ading2210` is one of the most feature-rich platform cheats available.
+
+  **Bookmarklet (paste into browser address bar or run via uBlock exploit):**
+  ```javascript
+  javascript: fetch("https://cdn.jsdelivr.net/gh/ading2210/edpuzzle-answers@latest/script.js").then(r => r.text()).then(r => eval(r))
+  ```
+
+  **Source:** https://github.com/ading2210/edpuzzle-answers  
+  **Hosted version:** https://edpuzzle.hs.vc/
+
+  **Features:**
+  - Displays multiple-choice answers for any Edpuzzle assignment
+  - Auto-answers all multiple-choice questions
+  - Video skipper for arbitrary timeline navigation
+  - Prevents tab-switch pausing
+  - Video speed control
+  - Assignment stats panel
+  - No login or extension required
+  - Runs via `about:blank` (won't appear in browser history)
+  - Works on private Edpuzzle videos and Canvas/Schoology embeds
+
+  <Note>
+    This bookmarklet requires JavaScript execution. On managed Chromebooks with ChromeOS 117+, use an alternative execution method or a personal/unmanaged device.
+  </Note>
+</Accordion>
+
+<Accordion title="Quizlet">
+  Three bookmarklets cover the main Quizlet game modes. All work as bookmarklets or directly in the browser console.
+
+  **Quizlet Live** — Highlights the correct answer in your current game:
+
+  ```javascript
+  javascript:try{async function getSetId(pin){const res=await fetch(`https://quizlet.com/webapi/3.8/multiplayer/game-instance?gameCode=${pin}`);const json=await res.json();if(json.error)throw new Error(json.error.message);return json.gameInstance.itemId;}async function getSetData(setId){const res=await fetch(`https://quizlet.com/${setId}`);const text=await res.text();const data=text.match(/\\\"termIdToTermsMap\\\":{.+?{.+?\\\"termSort\\\":/gi)?.[0];if(!data)throw new Error("Failed to parse set data.");const parsed=JSON.parse(data.slice(21,-14).replaceAll(`\\\"`,`"`));return[Object.fromEntries(Object.values(parsed).map(({word, definition})=>[word, definition])),Object.fromEntries(Object.values(parsed).map(({word, definition})=>[definition, word]))];}function getActiveQuestion(){try{const question=document.querySelector(".StudentPrompt-text").textContent;const answers=Array.from(document.querySelectorAll(".StudentAnswerOption-text"));return[question, answers];}catch{}return[null,null];}(async()=>{const pin=prompt("Enter PIN, like: XXX-XXX","").match(/[0-9a-zA-Z]/g).join("");if(pin.length!==6)throw new Error("Pin must be 6 characters in length.");const setId=await getSetId(pin);const[term2Def, def2Term]=await getSetData(setId);setInterval(async function(){const[question,choices]=getActiveQuestion();if(!question||!choices)return;if(question in term2Def){choices.forEach((choice)=>{if(choice.textContent===term2Def[question])choice.style.fontWeight="bolder";});}else if(question in def2Term){choices.forEach((choice)=>{if(choice.textContent===def2Term[question])choice.style.fontWeight="bolder";});}else{choices.forEach((choice)=>{choice.style.fontWeight="normal";});}},0);})()}catch(err){alert(err)};void 0
+  ```
+
+  **Quizlet Match** — Colors matching pairs so you can click them quickly:
+
+  ```javascript
+  javascript:(function(){const matches={};Quizlet.matchModeData.terms.forEach((term)=>{matches[term.word]=term.definition});let css='FormattedText notranslate TermText MatchModeQuestionGridTile-text';if(document.getElementsByClassName(css).length===0){css='MatchModeQuestionScatterTile'}const tiles=Array.from(document.getElementsByClassName(css));const colors=['#f93640','#f98836','#f9e936','#3df936','#36f9d9','#3650f9','#7e36f9','#dc36f9','#ffffff','#a3a3a3','#424242'];Array.from(document.getElementsByClassName('MatchModeQuestionGridTile-image')).forEach((image)=>{image.style.display='none'});let colorIndex=0;for(const term in matches){const definition=matches[term];tiles.forEach((tile)=>{if(tile.textContent===term){tiles.forEach((box)=>{if(box.textContent===definition){box.style.background=colors[colorIndex];box.style.color='black'}});tile.style.background=colors[colorIndex];tile.style.color='black';colorIndex+=1}})}})();void 0
+  ```
+
+  **Quizlet Gravity** — Auto-types the correct answer before the asteroid reaches the ground:
+
+  ```javascript
+  javascript:(function(){if(!window.gooseGravity){window.gooseGravity=true;const matches={};Quizlet.gravityModeData.terms.forEach((term)=>{matches[term.word]=term.definition});const reversed={};for(const term in matches){reversed[matches[term]]=term}setInterval(function(){const asteroids=Array.from(document.querySelectorAll('.TermText'));if(asteroids.length===0){return}asteroids.forEach((asteroid)=>{const term=asteroid.textContent;if(asteroid.gooseAnswered){return}if(term in matches){asteroid.textContent=matches[term];asteroid.gooseAnswered=true}else if(term in reversed){asteroid.textContent=reversed[term];asteroid.gooseAnswered=true}})},100)}})();void 0
+  ```
+
+  **Credits:** https://github.com/UndercoverGoose/classroom-cheats
+</Accordion>
+
+<Accordion title="Wayground (Quizizz)">
+  No standalone Quizizz bookmarklet is included in this collection. Use the multi-platform aggregators below — all three cover Quizizz/Wayground.
+</Accordion>
+
+<Accordion title="Other Cheats — Multi-Platform Aggregators">
+  These sites cover multiple platforms under one interface, often with a web UI that avoids the need for bookmarklets.
+
+  **School Cheats** — https://schoolcheats.net/
+  - Deltamath · Wayground (Quizizz) · Kahoot · Blooket · Edpuzzle · Edmentum · Edulastic · Lexia
+
+  **Cheat Network** — https://cheatnetwork.eu/
+  - Quizizz · Kahoot · Blooket · Education Perfect · DeltaMath · Quizlet · Edpuzzle · Gimkit · Edulastic · Liveworksheets · LearningApps · Nearpod · Wordwall
+
+  **Quizit** — https://quizit.online/
+  - Quizizz · Kahoot · Wordwall · Liveworksheets · Edpuzzle · Quizlet · Blooket · Gimkit · Brainly · Testportal
+
+  <Note>
+    Some features on these platforms require a Discord login to access. If Discord is blocked on your Chromebook, authenticate via a proxy or personal device.
+  </Note>
+</Accordion>

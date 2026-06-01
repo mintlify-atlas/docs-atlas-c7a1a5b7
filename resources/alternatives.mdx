@@ -1,0 +1,566 @@
+---
+title: "Alternatives & Unblocked Links for School Use"
+sidebarTitle: "Alternatives"
+description: "Mirror sites, alternative frontends, and unblocked links for YouTube, GitHub, Google, Reddit, and more — plus leisure resources."
+---
+
+A collection of mirror sites, alternative frontends, and unblocked links for commonly blocked services at school. Most of these are community-maintained mirrors or open-source frontends that replicate the original experience without hitting the blocked domain. Links are sourced directly from the project's curated lists — try multiple mirrors if one stops working.
+
+<Tip>
+  **FMHY (Free Media Heck Yeah)** at [fmhy.net](https://fmhy.net) is a comprehensive, community-maintained wiki covering free media, tools, and alternatives for almost everything. Mirror links in case the main site is blocked:
+
+  - https://fmhyclone.pages.dev/
+  - https://fmhy.pages.dev/
+  - https://fmhy.bid/
+  - https://fmhy.samidy.com/
+  - https://a-fmhy.pages.dev/
+</Tip>
+
+---
+
+## Service Alternatives
+
+<Accordion title="YouTube">
+  ### Piped (privacy-focused YouTube frontend)
+
+  Official instance: [piped.video](https://piped.video/) · [piped.kavin.rocks](https://piped.kavin.rocks/)
+
+  Full instances list: [github.com/TeamPiped/Piped/wiki/Instances](https://github.com/TeamPiped/Piped/wiki/Instances)
+
+  | Instance | API URL | Location | CDN |
+  |---|---|---|---|
+  | kavin.rocks (Official) | https://pipedapi.kavin.rocks | 🇺🇸🇮🇳🇳🇱🇨🇦🇬🇧🇫🇷 | Yes |
+  | leptons.xyz | https://pipedapi.leptons.xyz | 🇦🇹 | Yes |
+  | nosebs.ru | https://pipedapi.nosebs.ru | 🇫🇮 | Yes |
+  | piped-api.privacy.com.de | https://piped-api.privacy.com.de | 🇩🇪 | No |
+  | pipedapi.adminforge.de | https://pipedapi.adminforge.de | 🇩🇪 | No |
+  | api.piped.yt | https://api.piped.yt | 🇩🇪 | No |
+  | pipedapi.drgns.space | https://pipedapi.drgns.space | 🇺🇸 | No |
+  | pipedapi.owo.si | https://pipedapi.owo.si | 🇩🇪 | No |
+  | pipedapi.ducks.party | https://pipedapi.ducks.party | 🇳🇱 | No |
+  | piped-api.codespace.cz | https://piped-api.codespace.cz | 🇨🇿 | No |
+  | pipedapi.reallyaweso.me | https://pipedapi.reallyaweso.me | 🇩🇪 | No |
+  | api.piped.private.coffee | https://api.piped.private.coffee | 🇦🇹 | No |
+  | pipedapi.darkness.services | https://pipedapi.darkness.services | 🇺🇸 | No |
+
+  ---
+
+  ### Invidious (YouTube frontend)
+
+  Full instances list: [docs.invidious.io/instances](https://docs.invidious.io/instances/) · API: [api.invidious.io](https://api.invidious.io/)
+
+  Selected instances:
+  - https://inv.in.projectsegfau.lt 🇮🇳
+  - https://inv.nadeko.net 🇨🇱
+  - https://inv.tux.pizza 🇺🇸
+  - https://inv.us.projectsegfau.lt 🇺🇸
+  - https://invidious.darkness.services 🇺🇸
+  - https://invidious.drgns.space 🇺🇸
+  - https://invidious.einfachzocken.eu 🇩🇪
+  - https://invidious.fdn.fr 🇫🇷
+  - https://invidious.flokinet.to 🇷🇴
+  - https://invidious.jing.rocks 🇯🇵
+  - https://invidious.privacydev.net 🇫🇷
+  - https://invidious.privacyredirect.com 🇫🇮
+  - https://invidious.reallyaweso.me 🇩🇪
+  - https://invidious.private.coffee 🇦🇹
+  - https://yewtu.be 🇩🇪
+  - https://yt.artemislena.eu 🇩🇪
+  - https://yt.cdaut.de 🇩🇪
+  - https://yt.drgnz.club 🇨🇿
+  - https://iv.ggtyler.dev 🇺🇸
+  - https://vid.puffyan.us 🇺🇸
+
+  ---
+
+  ### Other YouTube Alternatives
+
+  - **Clipzag:** https://clipzag.com/
+  - **video.link:** https://video.link/
+  - **yout-ube.com:** https://yout-ube.com
+  - **michael.team/yt:** https://michael.team/yt/
+
+  ---
+
+  ### YouTube Music Alternatives
+
+  - **BeatBump:** https://beatbump.io/
+  - **HyperPipe:** https://hyperpipe.surge.sh/
+
+  ---
+
+  ### Bypass Restricted YouTube Videos
+
+  Some school-restricted YouTube videos can be accessed using embed or nocookie URLs. Replace `VIDEOIDHERE` with the 11-character video ID from the URL (`youtube.com/watch?v=VIDEOIDHERE`).
+
+  ```
+  https://youtube.com/embed/VIDEOIDHERE
+  https://www.youtube-nocookie.com/embed/VIDEOIDHERE
+  ```
+
+  **JavaScript bookmarklet version:**
+  ```javascript
+  javascript:(function(){if(window.location.toString().includes('www.youtube.com/watch?v')){window.open('https://www.youtube-nocookie.com/embed/'+window.location.toString().split('=')[1])}})()
+  ```
+
+  **Google Docs method:** Paste a blocked YouTube link into Google Docs, press Space to convert it to a hyperlink, click it, then click the thumbnail image that appears — a video player will open in a sidebar.
+
+  **Norepted tool** (makes this bypass easier):
+  - https://wea-f.github.io/Norepted/
+  - https://norepted.playcode.io/ *(click "Skip Intro")*
+  - https://gzhhqm.csb.app/
+  - https://sites.google.com/view/n0repted/home
+  - https://codepen.io/weaF_z/full/RwJVywE
+
+  *Credits: [wea-f](https://github.com/wea-f/)*
+</Accordion>
+
+<Accordion title="GitHub">
+  ### GotHub (privacy-focused GitHub frontend)
+
+  | Instance | Tor | Cloudflare | Country |
+  |---|---|---|---|
+  | gothub.lunar.icu | No | No | Germany |
+  | gh.owo.si | Yes | No | Germany |
+  | gothub.r4fo.com | Yes | No | Netherlands |
+  | gothub.dev.projectsegfau.lt | Yes | No | India |
+  | gh.phreedom.club | No | No | Iceland |
+  | gothub.ducks.party | No | No | Netherlands |
+  | gothub.projectsegfau.lt | Yes | No | GeoDNS (DE/US/IN) |
+  | gothub.hyperreal.coffee | No | No | USA |
+  | g.opnxng.com | No | No | Singapore |
+</Accordion>
+
+<Accordion title="Google Search">
+  ### SearXNG (privacy-focused meta-search engine)
+
+  Find an instance near you: [searx.space](https://searx.space/)
+
+  Selected instances:
+  - https://search.rhscz.eu/
+  - https://searx.hu/
+  - https://searx.tiekoetter.com/
+  - https://priv.au/
+  - https://search.inetol.net/
+  - https://searxng.ca/
+  - https://search.projectsegfau.lt/
+  - https://opnxng.com/
+  - https://searx.be/
+  - https://paulgo.io/
+  - https://etsi.me/
+  - https://search.datura.network/
+  - https://searxng.online/
+  - https://searxng.ch/
+
+  ### Whoogle
+  - https://search.sethforprivacy.com/
+  - https://whoogle.lunar.icu/
+
+  ### Other Search Engines
+  - **Brave Search:** https://search.brave.com/
+  - **Ghostery Search:** https://ghosterysearch.com/
+  - **Ecosia:** https://ecosia.org/
+  - **MetaGer:** https://metager.org/
+  - **Mojeek:** https://www.mojeek.com/
+  - **Disconnect:** https://search.disconnect.me/
+  - **OneSearch:** https://www.onesearch.com/
+  - **Dogpile:** https://www.dogpile.com/texis/search
+  - **Boardreader:** https://boardreader.com/
+  - **Searchcode:** https://searchcode.com/
+  - **Carrot2:** https://search.carrot2.org/#/search/web
+  - **Entireweb:** https://www.entireweb.com/
+  - **MetaCrawler:** https://www.metacrawler.com/
+  - **YaCy:** https://yacy.searchlab.eu/
+  - **Kagi** *(account required):* https://kagi.com/
+  - **Ask:** https://www.ask.com/
+</Accordion>
+
+<Accordion title="Google Workspace (Docs, Sheets, Slides)">
+  If your school monitors Google Workspace activity, use **CryptPad** — a secure, end-to-end encrypted collaborative suite with Docs, Sheets, Presentations, and more.
+
+  Find an instance: [cryptpad.org/instances](https://cryptpad.org/instances/)
+
+  | Instance | Location | Notes |
+  |---|---|---|
+  | [cryptpad.fr](https://cryptpad.fr) | 🇫🇷 France | Official flagship; paid plans available |
+  | [pad.envs.net](https://pad.envs.net) | 🇩🇪 Germany | Non-commercial, always free |
+  | [cryptpad.piratenpartei.de](https://cryptpad.piratenpartei.de) | 🇩🇪 Germany | Pirate Party Germany |
+  | [notes.dunst.be](https://notes.dunst.be) | 🇩🇪 Germany | ComputerLiebe |
+  | [cryptpad.disroot.org](https://cryptpad.disroot.org) | 🇳🇱 Netherlands | Disroot.org |
+  | [cryptpad.malacher.fr](https://cryptpad.malacher.fr) | 🇫🇷 France | CipherPad |
+  | [cryptpad.piratenpartei-bw.de](https://cryptpad.piratenpartei-bw.de) | 🇩🇪 Germany | Pirate Party BW |
+  | [cryptpad.bolha.tools](https://cryptpad.bolha.tools) | 🇨🇦🇧🇷 | Bolha.io Collective |
+  | [cryptpad.private.coffee](https://cryptpad.private.coffee) | 🇦🇹 Austria | Private.coffee community |
+</Accordion>
+
+<Accordion title="Reddit">
+  ### Redlib / LibReddit (privacy-focused Reddit frontends)
+
+  Full Redlib instances: [github.com/redlib-org/redlib-instances](https://github.com/redlib-org/redlib-instances/blob/main/instances.md)
+
+  Full LibReddit instances: [github.com/libreddit/libreddit-instances](https://github.com/libreddit/libreddit-instances/blob/master/instances.m)
+
+  Selected instances:
+
+  **LibReddit:**
+  - https://lr.vern.cc 🇺🇸
+  - https://libreddit.kavin.rocks 🇮🇳
+  - https://libreddit.projectsegfau.lt 🇱🇺
+
+  **Redlib:**
+  - https://redlib.perennialte.ch 🇦🇺
+  - https://red.artemislena.eu 🇩🇪
+  - https://redlib.privacyredirect.com 🇫🇮
+  - https://redlib.baczek.me 🇵🇱
+  - https://redlib.4o1x5.dev 🇭🇺
+  - https://redlib.frontendfriendly.xyz
+  - https://reddit.adminforge.de
+  - https://redlib.thebunny.zone 🇭🇷
+  - https://lr.ptr.moe 🇩🇪
+  - https://redlib.privadency.com 🇩🇪
+  - https://redlib.catsarch.com 🇺🇸
+  - https://redlib.pussthecat.org
+</Accordion>
+
+<Accordion title="Wikipedia">
+  ### Wikiless (privacy-focused Wikipedia frontend)
+
+  - https://wikiless.com/
+
+  Full instances list: [github.com/Metastem/wikiless/wiki/Instances](https://github.com/Metastem/wikiless/wiki/Instances)
+
+  | Instance | CDN | Country |
+  |---|---|---|
+  | wikiless.tiekoetter.com | None | 🇩🇪 Germany |
+  | wiki.nerdvpn.de | None | 🇺🇦 Ukraine |
+  | wikiless.v4nt.com | Cloudflare | N/A |
+</Accordion>
+
+<Accordion title="Scratch">
+  ### TurboWarp
+  A faster, more capable Scratch compiler and player:
+  - https://turbowarp.org/
+  - https://mirror.turbowarp.xyz/
+  - https://staging.turbowarp.org/
+  - Self-host: [github.com/TurboWarp/mirror](https://github.com/TurboWarp/mirror)
+
+  ### PenguinMod
+  TurboWarp with extra features and mods:
+  - https://studio.penguinmod.com/
+</Accordion>
+
+<Accordion title="TikTok">
+  ### ProxiTok (privacy-focused TikTok frontend)
+  - https://proxitok.pussthecat.org
+  - https://tok.artemislena.eu
+</Accordion>
+
+<Accordion title="Twitter / X">
+  ### Nitter (privacy-focused Twitter frontend)
+
+  Main instance: [nitter.net](https://nitter.net/) 🇳🇱
+
+  Full instances list: [github.com/zedeus/nitter/wiki/Instances](https://github.com/zedeus/nitter/wiki/Instances) · Uptime monitor: [status.d420.de](https://status.d420.de/)
+
+  Selected working instances:
+
+  | URL | Country | Notes |
+  |---|---|---|
+  | xcancel.com | 🇺🇸 | |
+  | nitter.poast.org | 🇺🇸 | |
+  | nitter.privacyredirect.com | 🇫🇮 | |
+  | lightbrd.com | 🇹🇷 | NSFW enabled |
+  | nitter.space | 🇺🇸 | NSFW enabled |
+  | nitter.tiekoetter.com | 🇩🇪 | |
+  | nuku.trabun.org | 🇨🇱 | |
+
+  **Twiiit** — randomly picks a healthy Nitter server: https://twiiit.com/
+</Accordion>
+
+<Accordion title="StackOverflow">
+  ### AnonymousOverflow (privacy-focused StackOverflow frontend)
+  - https://code.whatever.social/
+  - https://overflow.smnz.de/
+  - https://overflow.adminforge.de/
+  - https://overflow.hostux.net/
+  - https://overflow.projectsegfau.lt/
+</Accordion>
+
+<Accordion title="Fandom / Fan Wikis">
+  ### BreezeWiki (cleaner, ad-free Fandom frontend)
+
+  | Host | URL |
+  |---|---|
+  | Cadence | https://breezewiki.com |
+  | Artemis Everfree | https://antifandom.com |
+  | PussTheCat.org | https://breezewiki.pussthecat.org |
+  | Kevin Payravi | https://bw.hamstro.dev |
+  | Project Segfault | https://bw.projectsegfau.lt |
+  | Hostux | https://breeze.hostux.net |
+  | Artemis Lena | https://bw.artemislena.eu |
+  | Frontend Friendly | https://breezewiki.frontendfriendly.xyz |
+  | nohost | https://breeze.nohost.network |
+  | Opnxng | https://z.opnxng.com |
+  | hyperreal | https://breezewiki.hyperreal.coffee |
+  | Butter Cat | https://breezewiki.catsarch.com |
+  | mint.lgbt | https://breeze.mint.lgbt |
+  | untitaker | https://breezewiki.woodland.cafe |
+  | Fijxu | https://breezewiki.nadeko.net |
+  | AlexPewMaster | https://fandom.reallyaweso.me |
+  | 4o1x5 | https://breezewiki.4o1x5.dev |
+  | Rafo | https://breezewiki.r4fo.com/ |
+  | Private.coffee | https://breezewiki.private.coffee |
+  | Nune | https://fan.blitzw.in |
+</Accordion>
+
+---
+
+## Leisure & Entertainment
+
+<CardGroup cols={2}>
+  <Card title="AI Tools" icon="robot">
+    A curated list of AI assistants, homework helpers, image/audio/video generators, AI detectors, and humanizers. See the full list below.
+  </Card>
+  <Card title="Movies & Streaming" icon="film">
+    Free streaming sites for movies and TV shows, including Google Slides-based players for school-friendly access.
+  </Card>
+  <Card title="Anime" icon="tv">
+    Anime streaming sites accessible from a Chromebook.
+  </Card>
+  <Card title="Manga" icon="book-open">
+    Manga reading sites and readers.
+  </Card>
+  <Card title="Books" icon="book">
+    Library Genesis, Anna's Archive, and Z-Library mirrors for free e-books and research papers.
+  </Card>
+  <Card title="Downloads" icon="download">
+    Cobalt and Spotify downloader mirrors for saving media offline.
+  </Card>
+</CardGroup>
+
+<Accordion title="AI Tools">
+  ### Recommended
+  - **Perplexity** *(sign up for full experience):* https://www.perplexity.ai/
+
+  ### Well-Known (may be blocked on school networks)
+  - **ChatGPT:** https://chatgpt.com/
+  - **Microsoft Copilot:** https://copilot.microsoft.com/?showconv=1
+  - **Claude:** https://claude.ai/
+  - **Gemini** *(personal Google account may be required):* https://gemini.google.com/
+  - **DeepSeek:** https://www.deepseek.com/
+
+  ### Likely to Work on School Networks
+  - **You.com:** https://you.com/
+  - **HuggingFace Chat:** https://huggingface.co/chat/
+  - **DeepAI:** https://deepai.org/
+  - **Qwen Chat:** https://chat.qwen.ai
+  - **Kimi:** https://www.kimi.com
+  - **Grok:** https://grok.com
+  - **Meta AI / Llama:** https://www.meta.ai
+
+  ### ChatGPT-like Clones (no memory between sessions)
+  - **ChatGPT by BestIM:** https://ai-chats.org/chat/
+  - **TalkAI:** https://talkai.info/chat/
+
+  ### Sign-Up Required
+  - **Jenni AI:** https://jenni.ai/
+  - **Writesonic:** https://writesonic.com/chat/
+  - **Vercel AI Playground** *(many models):* https://sdk.vercel.ai/playground
+
+  ### Extension Required
+  - **Grammarly GO:** https://www.grammarly.com/ — Install the [Grammarly extension](https://chromewebstore.google.com/detail/grammarly-ai-writing-and/kbfnbcaeplbcioakkpcpgfkobkghlhen), open a Google Doc, and click the lightbulb icon.
+
+  ### Homework Helpers
+  - **Gauth:** https://gauthmath.com/
+  - **Question AI:** https://questionai.com/
+  - **Brainly:** http://brainly.com/
+  - **Tutorly:** https://tutorly.ai/
+
+  ### AI Content Detectors
+  - **GPTZero** *(5,000 chars):* https://gptzero.me/
+  - **ZeroGPT** *(15,000 chars):* https://www.zerogpt.com/
+  - **Writer** *(1,500 chars):* https://writer.com/ai-content-detector/
+  - **Copyleaks** *(best detection):* https://copyleaks.com/ai-content-detector
+  - **Sapling:** https://sapling.ai/ai-content-detector
+
+  ### AI Text Humanisers
+  - **QuillBot** *(rephrasing + detection):* https://quillbot.com/
+  - **Humanize AI** *(recommended, use Ultra Run):* https://humanizeai.pro/
+  - **Free Undetectable AI:** https://undetectableai.pro/
+
+  ### Image Generation
+  - **Midjourney:** https://midjourney.com/showcase/top/
+  - **Stable Diffusion:** https://stablediffusionweb.com/
+  - **DALL·E 2:** https://openai.com/dall-e-2/
+
+  ### Audio / Music Generation
+  - **Soundraw:** https://soundraw.io/
+  - **Wavtool:** https://wavtool.com/
+  - **Musicfy:** https://create.musicfy.lol/
+
+  ### Video Generation
+  - **Runway:** https://runwayml.com/
+  - **LTX Studio:** https://ltx.studio/
+
+  ### Coding Assistants
+  - **Lovable:** https://lovable.dev/
+  - **Bolt:** https://bolt.new/
+  - **Base44:** https://base44.com/
+  - **Cursor:** https://cursor.com/
+  - **Replit:** https://replit.com/
+  - **bubble.io:** https://bubble.io/
+  - **CodeGPT:** https://app.codegpt.co/
+
+  ### Miscellaneous
+  - **QR Code AI:** https://qrcode-ai.com/
+  - **Computer.com:** https://chatbox.computer.com/chat/
+</Accordion>
+
+<Accordion title="Movies & Streaming">
+  <Warning>
+    These are third-party streaming sites. Use responsibly and do not stream inappropriate content on school devices.
+  </Warning>
+
+  - https://tbcpl.lol/
+  - https://www.1shows.ru/
+  - https://www.1flex.ru/
+  - https://www.rgshows.me/?p=1
+  - https://alienflix.net/
+  - https://flickystream.net/
+  - https://rivestream.org/
+  - https://cinema.bz/
+  - https://watch.spencerdevs.xyz/
+  - https://filmcave.net/
+  - https://watch.corsflix.net/
+  - https://filmex.to/
+  - https://www.cinezo.net/
+  - https://www.cineby.app/
+  - https://myflixerz.to/
+  - https://nepu.to/
+  - https://fmovies-hd.to/home/
+  - https://cinemadeck.com/
+  - https://fullhdmovies.me/
+  - https://xprime.tv/
+  - https://hexa.watch/
+  - https://smashystream.xyz/
+  - https://flixway.pro/
+  - https://pstream.mov/
+  - https://www.fmfau.org/
+  - https://iyf.tv
+
+  **movie-web mirrors:**
+  - https://movie-web-cy.vercel.app/
+  - https://pirate-media.vercel.app/
+
+  **Google Slides players** *(school-friendly, opens in Slides):*
+  - Netflix: https://docs.google.com/presentation/d/149GpUX0v2xNpwbUTv0Ra1bXSBJ8VImN3yQXMYA9ZhKA/edit
+  - Disney+: https://docs.google.com/presentation/d/1cqMoS7rNvOX77938GusdWNi6mYVPOfETCVsAVW9I9ps/edit
+  - Hulu: https://docs.google.com/presentation/d/1YDZCGRJMcIXA6CDnnxEUcNuZuEx-NdUETeeVFulhYDg/edit
+
+  **SealFlix** *(Google Sites):* https://sites.google.com/view/sealflix
+</Accordion>
+
+<Accordion title="Anime Streaming">
+  - https://tbcpl.lol/
+  - https://www.miruro.to/
+  - https://hianime.to/home
+  - https://www.enma.lol/
+  - https://animetsu.bz/
+  - https://aniwatchtv.to/home
+  - https://kaido.to/home
+  - https://anicrush.to/home
+  - https://kaa.to/
+  - https://animekai.to/home
+</Accordion>
+
+<Accordion title="Manga Reading">
+  - https://tbcpl.lol/
+  - https://mangareader.to/home
+  - https://mangaball.net/
+  - https://bato.to/
+  - https://comick.dev/
+  - https://mangadex.org/
+  - https://mangago.me/
+  - https://mangafire.to/home
+  - https://allmanga.to/manga?cty=ALL
+  - https://www.mangakakalot.gg/
+  - https://asuracomic.net/
+  - https://readcomiconline.li/
+  - https://mangahub.io/
+  - https://mangapark.io/
+  - https://weebcentral.com/
+  - https://mangakatana.com/
+  - https://likemanga.ink/
+</Accordion>
+
+<Accordion title="Books (Free E-Books & Papers)">
+  ### Library Genesis
+  - https://libgen.vg/
+  - https://libgen.la/
+  - https://libgen.bz/
+  - https://libgen.gl/
+  - https://libgen.ac/
+
+  ### Anna's Archive
+  - https://annas-archive.pk/
+  - https://annas-archive.gd/
+
+  ### Z-Library
+  - https://z-library.ec/
+  - https://1lib.sk/
+  - https://articles.sk/
+</Accordion>
+
+<Accordion title="Downloads (Media Downloader — Cobalt & Spotify)">
+  ### Cobalt (download from YouTube, TikTok, Twitter, and more)
+  - https://cobalt.tools/ *(official)*
+  - https://cobalt.meowing.de/
+  - https://cobalt.canine.tools/
+  - https://cobalt.clxxped.lol/
+  - https://cobalt.blackcat.sweeux.org/
+  - https://cobalt.kittycat.boo/
+  - https://cobalt.liubquanti.click/
+  - https://cobalt.squair.xyz/
+
+  ### Spotify Downloaders
+  - https://spotisaver.net/en1
+  - https://spotmate.online/en1
+  - https://spotisave.com/
+  - https://spotidost.com/
+</Accordion>
+
+<Accordion title="Helluva Boss (Animated Show)">
+  Watch *Helluva Boss* (rated 13+) via Replit:
+
+  - https://replit.com/@CityOfTabletownOhio/Literally-almost-all-of-helluva-boss-WARNING-13
+
+  <Note>
+    This is a specific hosted collection of the animated series *Helluva Boss* by Vivziepop. The link is hosted on Replit and may be accessible where streaming sites are blocked.
+  </Note>
+</Accordion>
+
+---
+
+## Community Hubs
+
+<Accordion title="Google Sites Game & Proxy Hubs">
+  These are community-built Google Sites that host games, proxies, and other tools — often accessible because Google Sites itself is not blocked.
+
+  - **3X Potatoes:** https://sites.google.com/view/tripplethepotatoes/home
+  - **Master Edition:** https://sites.google.com/view/master-editionn/home
+  - **Limelock:** https://sites.google.com/view/limelock/home
+  - **Game Blitz:** https://sites.google.com/view/www-clever-com/home
+</Accordion>
+
+<Accordion title="Chromebook Utilities Mirror Sites">
+  The Chromebook Utilities site itself has multiple mirrors in case any are blocked:
+
+  - https://chromebook-utilities.netlify.app/
+  - https://chromebook-exploits.netlify.app/
+  - https://chromebook-utilities.vercel.app/
+  - https://chromebook-exploits.vercel.app/
+  - https://chromebook-utilities.pages.dev/
+  - https://chromebook-exploits.pages.dev/
+  - https://chromebook-utilities-fgyb.onrender.com/
+  - https://chromebook-exploits.onrender.com/
+</Accordion>

@@ -1,72 +1,116 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Chromebook Utilities",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "primary": "#3B82F6",
+    "light": "#93C5FD",
+    "dark": "#1D4ED8"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/S-PScripts/chromebook-utilities"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/S-PScripts/chromebook-utilities"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "disclaimer"]
+          },
+          {
+            "group": "Tutorials",
+            "pages": [
+              "tutorials/making-bookmarklets",
+              "tutorials/byod-proxy-links",
+              "tutorials/checking-proxies",
+              "tutorials/developer-mode"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Exploits",
+        "groups": [
+          {
+            "group": "Extension Exploits",
+            "pages": [
+              "exploits/extensions/ltbeef",
+              "exploits/extensions/ltmeat",
+              "exploits/extensions/disabling-extensions",
+              "exploits/extensions/freezing-crashing-extensions"
+            ]
+          },
+          {
+            "group": "Monitoring Bypasses",
+            "pages": [
+              "exploits/monitoring/goguardian",
+              "exploits/monitoring/securly",
+              "exploits/monitoring/hapara",
+              "exploits/monitoring/iboss-blocksi"
+            ]
+          },
+          {
+            "group": "System & Enrollment",
+            "pages": [
+              "exploits/system/unenrollment",
+              "exploits/system/skiovox",
+              "exploits/system/caub",
+              "exploits/system/downgrading"
+            ]
+          },
+          {
+            "group": "Network & Access",
+            "pages": [
+              "exploits/network/dns-bypass",
+              "exploits/network/wifi-password",
+              "exploits/network/incognito",
+              "exploits/network/unblock-sites"
+            ]
+          },
+          {
+            "group": "WebView Exploits",
+            "pages": [
+              "exploits/webview/overview"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Tools & Resources",
+        "groups": [
+          {
+            "group": "Proxies & Mixes",
+            "pages": [
+              "resources/proxies",
+              "resources/mixes"
+            ]
+          },
+          {
+            "group": "Games & Apps",
+            "pages": [
+              "resources/games",
+              "resources/cheats",
+              "resources/online-os"
+            ]
+          },
+          {
+            "group": "Alternatives",
+            "pages": [
+              "resources/alternatives"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
